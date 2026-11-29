@@ -1,6 +1,22 @@
 {
   "news": [
     {
+      "title": "🤡 LOSER ALERT: Google Bans Account Over Its OWN Gemini",
+      "content": "Insiders report a user got their entire Google account nuked just for using Gemini — the AI Google itself shoved into everything. 481 upvotes later and the internet is asking how you lose a fight against the vibes the company sells you. Nothing says 'trust the cloud' like getting exiled by it.",
+      "category": "AI",
+      "size": "small",
+      "link": "https://twitter.com/complex_maths/status/2126864616538165581",
+      "id": 132
+    },
+    {
+      "title": "💥 BREAKING: Audible Yanks Downloads From Books You Own",
+      "content": "Sources say Audible quietly nuked the download button for audiobooks customers already paid for, because apparently 'purchase' now means 'rent until we change our minds.' HN lit up with 1,445 upvotes and 545 comments of pure rage. Own nothing, stream everything, own your fury.",
+      "category": "Tech",
+      "size": "small",
+      "link": "https://consumerrights.wiki/w/Audible_removes_download_option_for_purchased_audiobooks",
+      "id": 131
+    },
+    {
       "title": "🚨 BREAKING: Shopping Sites Caught Skimming Cards via WebRTC",
       "content": "Rumor has it your Black Friday splurge came with a free credit card heist, courtesy of sneaky WebRTC skimmer scripts hiding on popular stores. Researchers say the scripts quietly phone your digits home while you check out. Happy holidays, your CVV is now a group chat.",
       "category": "Tech",
