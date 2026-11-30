@@ -98,9 +98,12 @@ function loadNews() {
         .then(response => response.json())
         .then(data => {
             newsStore = data.news || [];
-            const requestedPage = parseInt(new URLSearchParams(window.location.search).get('page'), 10);
+            const params = new URLSearchParams(window.location.search);
+            const requestedPage = parseInt(params.get('page'), 10);
             currentPage = Number.isNaN(requestedPage) ? 1 : requestedPage;
             renderNews();
+            const sharedId = params.get('salsing');
+            if (sharedId) revealSalsing(sharedId);
         })
         .catch(error => {
             console.error('Error loading news:', error);
@@ -277,6 +280,7 @@ function goToPage(page, scrollToNews = true) {
     } else {
         url.searchParams.set('page', currentPage);
     }
+    url.searchParams.delete('salsing');
     window.history.replaceState(null, '', url);
 
     if (scrollToNews) {
@@ -289,6 +293,7 @@ function goToPage(page, scrollToNews = true) {
 function createNewsBlock(news, index = 0) {
     const block = document.createElement('article');
     block.style.setProperty('--stagger', index);
+    if (news.id != null && news.id !== '') block.dataset.id = String(news.id);
     const categoryClass = news.category.toLowerCase().replace(/\s+/g, '-');
     block.className = `news-block ${news.size} ${categoryClass}`;
     const imageClass = news.image_thumb ? 'block-image block-image--thumb' : 'block-image';
@@ -303,17 +308,27 @@ function createNewsBlock(news, index = 0) {
         <p class="block-content">${news.content}</p>
         ${dateHTML}
     `;
-    
-    // Add link button with sriracha emoji (use link or tweet_url)
+
+    // Bottom-right actions: the original link plus a "copy share link" button.
+    const actions = document.createElement('div');
+    actions.className = 'block-actions';
+
     const linkUrl = news.link || news.tweet_url;
     if (linkUrl) {
         const linkButton = document.createElement('a');
         linkButton.href = linkUrl;
         linkButton.target = '_blank';
+        linkButton.rel = 'noopener';
         linkButton.className = 'block-link-button';
         linkButton.innerHTML = '<img src="./sriracha.webp" alt="link" class="link-icon"> Link...';
-        block.appendChild(linkButton);
+        actions.appendChild(linkButton);
     }
+
+    if (news.id != null && news.id !== '') {
+        actions.appendChild(createShareButton(news.id));
+    }
+
+    if (actions.children.length) block.appendChild(actions);
     
     // Generate Twitter embed if link is a Twitter URL and no custom embed provided
     let embedHtml = news.embed_html;
@@ -330,6 +345,102 @@ function createNewsBlock(news, index = 0) {
     }
     
     return block;
+}
+
+// Absolute URL of the share page for a salsing. Built from the current origin
+// so the link is right on the live site and when testing on the LAN.
+function salsingShareUrl(id) {
+    return new URL(`share.html?id=${encodeURIComponent(id)}`, window.location.href).href;
+}
+
+function createShareButton(id) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'block-share-button';
+    button.title = 'Copy a link to this salsing';
+    button.setAttribute('aria-label', 'Copy a link to this salsing');
+    button.innerHTML = '<span class="share-icon" aria-hidden="true">🔗</span>';
+
+    button.addEventListener('click', async (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        const copied = await copyToClipboard(salsingShareUrl(id));
+        if (copied) flashShareButton(button);
+    });
+
+    return button;
+}
+
+// Clipboard API first, hidden textarea as a fallback for non-secure contexts.
+async function copyToClipboard(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+        try {
+            await navigator.clipboard.writeText(text);
+            return true;
+        } catch (err) { /* fall through */ }
+    }
+
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:-1000px;left:-1000px;opacity:0';
+    document.body.appendChild(area);
+    area.select();
+
+    let ok = false;
+    try {
+        ok = document.execCommand('copy');
+    } catch (err) {
+        ok = false;
+    }
+    document.body.removeChild(area);
+    return ok;
+}
+
+function flashShareButton(button) {
+    if (button._flashTimer) clearTimeout(button._flashTimer);
+    if (!button._originalHtml) button._originalHtml = button.innerHTML;
+
+    button.innerHTML = '<span class="share-icon" aria-hidden="true">✓</span>';
+    button.classList.add('is-copied');
+    button.setAttribute('aria-label', 'Link copied');
+    button.title = 'Link copied!';
+
+    button._flashTimer = setTimeout(() => {
+        button.innerHTML = button._originalHtml;
+        button.classList.remove('is-copied');
+        button.setAttribute('aria-label', 'Copy a link to this salsing');
+        button.title = 'Copy a link to this salsing';
+    }, 1600);
+}
+
+// Land on the page that holds the salsing, scroll to it and pulse it briefly.
+function revealSalsing(id) {
+    const sorted = getSortedNews();
+    const index = sorted.findIndex(item => String(item.id) === String(id));
+    if (index === -1) return;
+
+    const page = Math.floor(index / ITEMS_PER_PAGE) + 1;
+    if (page !== currentPage) {
+        currentPage = page;
+        renderNews();
+    }
+
+    window.requestAnimationFrame(() => {
+        const target = String(id).replace(/["\\]/g, '');
+        const block = document.querySelector(`.news-block[data-id="${target}"]`);
+        if (!block) return;
+
+        block.classList.remove('salsing-highlight');
+        // Force a reflow so the animation restarts even on a second click.
+        void block.offsetWidth;
+        block.classList.add('salsing-highlight');
+        block.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+        block.addEventListener('animationend', () => {
+            block.classList.remove('salsing-highlight');
+        }, { once: true });
+    });
 }
 
 // Format an ISO date (YYYY-MM-DD) as e.g. "Jun 22, 2026"

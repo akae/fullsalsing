@@ -14,8 +14,11 @@ on:
         default: false
         type: boolean
   schedule:
-    # Daily at 09:00 UTC: 2 salsings picked from the top-voted / most important stories
-    - cron: "0 9 * * *"
+    # Daily at 07:00 Europe/Madrid (2 salsings from the top-voted / most
+    # important stories). GitHub cron is UTC-only and has no DST, so we try
+    # both offsets and let the "Check Madrid time" step keep the 07:00 run.
+    - cron: "0 5 * * *" # 07:00 CEST (summer, UTC+2)
+    - cron: "0 6 * * *" # 07:00 CET  (winter, UTC+1)
 
 permissions:
   contents: write
@@ -28,6 +31,21 @@ jobs:
   generate:
     runs-on: ubuntu-latest
     steps:
+      - name: Check Madrid time
+        id: time
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          hour=$(TZ=Europe/Madrid date +%H)
+          if [ "$hour" = "07" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping: it is ${hour}:00 in Madrid, not 07:00 (DST offset mismatch)."
+          fi
+
       - name: Checkout
         uses: actions/checkout@v5
 
@@ -43,6 +61,7 @@ jobs:
 
       - name: Generate salsings
         id: generate
+        if: ${{ github.event_name != 'schedule' || steps.time.outputs.run == 'true' }}
         env:
           ANTHROPIC_API_KEY: ${{ secrets.CLAUDE_API_TOKEN }}
           # Scheduled runs have no inputs, so they default to 2 salsings.

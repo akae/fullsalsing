@@ -13,12 +13,16 @@
 ```
 fullsalsing/
 ├── index.html          # Main page
+├── share.html          # Single-salsing share page (rendered from the JSON)
 ├── styles.css          # All styling
-├── script.js           # News loader and carousel
+├── script.js           # News loader, carousel, share buttons
+├── share.js            # Renders share.html?id=<n> from news-data.json
 ├── news-data.json      # All news content
 ├── fullsalsing.png     # Banner image
+├── og-image.png        # 1200×630 card used by link previews
 ├── sriracha.webp       # Link button icon
 ├── background.png      # Tiled background pattern
+├── scripts/            # Autosalsing + RSS feed generator
 ├── QUICKSTART.html     # Quick reference for content authors
 ├── CLAUDE.md           # Agent instructions (salsing format, autosalsing)
 └── README.md           # This file
@@ -67,6 +71,21 @@ Examples:
 
 Gossip magazine energy. Use phrases like "Sources say...", "Insiders report...", "Rumor has it...". Ground it with real names and numbers. End with a punchy kicker. Not harmful.
 
+## Shareable links
+
+Every salsing card has a **Copy** button next to its **Link...** button. It copies a URL of the form
+`https://fullsalsing.com/share.html?id=<id>`.
+
+`share.html` is a single static shell — it fetches `news-data.json`, finds the item by `id` and builds
+that salsing's page in the browser (`share.js`). There are no per-salsing files and nothing to
+regenerate: publishing a salsing only ever changes `news-data.json` (plus `feed.xml`). A missing or
+unknown id renders a friendly 404 instead.
+
+Typing/opening `/?salsing=<id>` on the main page scrolls to that card, switching pages if needed.
+
+> Note: link-preview bots (Telegram, Slack…) don't run JavaScript, so a pasted link shows the generic
+> FULL Salsing card (`og-image.png`), not that salsing's own title.
+
 ## Autosalsing
 
 Say **"autosalsing"** to an AI agent (with `CLAUDE.md` loaded) to run the automated news harvesting workflow:
@@ -77,7 +96,7 @@ Say **"autosalsing"** to an AI agent (with `CLAUDE.md` loaded) to run the automa
 4. Shows each one for individual approval (yes / skip / edit)
 5. Writes only approved items and commits
 
-In CI, the **Generate Salsings** GitHub Action runs daily at 09:00 UTC and publishes 2 salsings picked from the top-voted / most important stories. These are always written with `size: "small"` so two fit side by side in the grid.
+In CI, the **Generate Salsings** GitHub Action runs daily at 07:00 Spanish time (Europe/Madrid) and publishes 2 salsings picked from the top-voted / most important stories. These are always written with `size: "small"` so two fit side by side in the grid.
 
 ## Easter eggs
 

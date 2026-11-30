@@ -84,7 +84,7 @@ body.matrix-on .header-link {
     max-width: 780px;
 }
 
-body.matrix-on .header-banner {
+body.matrix-on .header-link.is-matrix-ready .header-banner {
     display: none;
 }
 
@@ -92,17 +92,18 @@ body.matrix-on .header-banner {
     display: none;
     width: 100%;
     height: auto;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 95, 174, 0.45);
-    background: #0b0910;
+    border-radius: 3px;
+    border: 1px solid rgba(0, 255, 102, 0.45);
+    background: #000;
     box-shadow:
-        0 10px 30px rgba(255, 105, 180, 0.22),
-        0 0 48px rgba(255, 63, 152, 0.12);
+        0 10px 30px rgba(0, 255, 102, 0.16),
+        0 0 48px rgba(0, 255, 102, 0.12);
 }
 
-body.matrix-on .matrix-gif {
+body.matrix-on .matrix-gif.is-loaded {
     display: block;
     animation: matrixGifIn 0.3s ease both;
+    filter: grayscale(1) sepia(1) hue-rotate(60deg) saturate(6) brightness(1.15);
 }
 
 @keyframes matrixGifIn {
@@ -918,6 +919,261 @@ body.game-on {
     object-fit: contain;
 }
 
+/* Bottom-right action row: external link + copy share link */
+.block-actions {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    max-width: calc(100% - 24px);
+    z-index: 10;
+}
+
+/* The link button keeps its own look but sits inside the action row */
+.block-actions .block-link-button {
+    position: static;
+    bottom: auto;
+    right: auto;
+}
+
+.block-share-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 34px;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.82);
+    color: var(--text-dark);
+    border: 1px solid rgba(255, 105, 180, 0.55);
+    border-radius: 999px;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 0.85rem;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(255, 105, 180, 0.28);
+    transition: background 0.25s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.block-share-button:hover {
+    background: #ff69b4;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 105, 180, 0.5);
+}
+
+.block-share-button:focus-visible {
+    outline: 2px solid #ff1493;
+    outline-offset: 2px;
+}
+
+.block-share-button.is-copied {
+    background: #2fbf71;
+    border-color: #22a05e;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(47, 191, 113, 0.45);
+}
+
+.share-icon {
+    font-size: 0.95rem;
+    line-height: 1;
+}
+
+@media (max-width: 480px) {
+    .block-actions {
+        gap: 6px;
+    }
+
+    .block-share-button {
+        width: 30px;
+        height: 30px;
+    }
+
+    .block-actions .block-link-button {
+        padding: 7px 10px;
+        font-size: 0.76rem;
+    }
+}
+
+/* ===== Single-salsing share page (share.html?id=<id>) ===== */
+.share-page {
+    max-width: 860px;
+}
+
+.share-page .header-link {
+    width: 52%;
+    max-width: 420px;
+}
+
+.share-main {
+    margin: 18px 0 40px;
+}
+
+.share-nav {
+    display: flex;
+    margin-bottom: 14px;
+}
+
+.share-back {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 105, 180, 0.55);
+    background: rgba(255, 255, 255, 0.78);
+    color: var(--text-dark);
+    font-weight: bold;
+    font-size: 0.82rem;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 2px 10px rgba(255, 105, 180, 0.2);
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.share-back:hover {
+    background: rgba(255, 105, 180, 0.9);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.share-block {
+    cursor: default;
+    padding-bottom: 72px;
+    animation: shareBlockIn 0.45s ease-out both;
+}
+
+.share-block .block-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.share-block .block-title {
+    font-size: 1.7rem;
+}
+
+.share-block .block-content {
+    font-size: 1.05rem;
+}
+
+@keyframes shareBlockIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.share-missing {
+    padding: 40px 24px;
+    border-radius: 12px;
+    border: 2px dashed rgba(255, 105, 180, 0.65);
+    background: rgba(255, 255, 255, 0.62);
+    color: var(--text-dark);
+    text-align: center;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.share-missing h1 {
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    color: #e91e8c;
+}
+
+.share-missing p {
+    margin-bottom: 18px;
+}
+
+.share-missing code {
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(255, 105, 180, 0.22);
+    font-family: 'Courier New', monospace;
+}
+
+@media (max-width: 768px) {
+    .share-page .header-link {
+        width: 76%;
+    }
+
+    .share-block .block-title {
+        font-size: 1.3rem;
+    }
+
+    .share-block .block-content {
+        font-size: 0.98rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .share-block {
+        animation: none;
+    }
+}
+
+body.matrix-on .share-back {
+    background: rgba(0, 18, 7, 0.86);
+    border-color: rgba(0, 255, 102, 0.5);
+    color: var(--matrix-green);
+    box-shadow: 0 0 12px rgba(0, 255, 102, 0.2);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+body.matrix-on .share-back:hover {
+    background: rgba(0, 255, 102, 0.18);
+    color: var(--matrix-bright);
+}
+
+body.matrix-on .share-missing {
+    background: rgba(0, 10, 4, 0.78);
+    border-color: rgba(0, 255, 102, 0.5);
+    color: var(--matrix-ink);
+}
+
+body.matrix-on .share-missing h1 {
+    color: var(--matrix-bright);
+}
+
+/* Pulse the salsing a shared link points at */
+.news-block.salsing-highlight {
+    animation: salsingHighlight 2.4s ease-out;
+}
+
+@keyframes salsingHighlight {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 20, 147, 0.75), 0 4px 15px rgba(255, 105, 180, 0.3);
+    }
+    18% {
+        box-shadow: 0 0 0 6px rgba(255, 20, 147, 0.4), 0 0 32px rgba(255, 20, 147, 0.6);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 20, 147, 0), 0 4px 15px rgba(255, 105, 180, 0.3);
+    }
+}
+
+body.matrix-on .news-block.salsing-highlight {
+    animation-name: salsingHighlightMatrix;
+}
+
+@keyframes salsingHighlightMatrix {
+    0%   { box-shadow: inset 0 0 0 1px rgba(0, 255, 102, 0.1), 0 0 0 0 rgba(0, 255, 102, 0.7); }
+    18%  { box-shadow: inset 0 0 0 1px rgba(0, 255, 102, 0.4), 0 0 0 6px rgba(0, 255, 102, 0.35), 0 0 34px rgba(0, 255, 102, 0.65); }
+    100% { box-shadow: inset 0 0 0 1px rgba(0, 255, 102, 0.08), 0 0 0 0 rgba(0, 255, 102, 0); }
+}
+
 /* Salsing Breaker: the blocks are the real .news-block cards moved into the board */
 .game-board .game-card {
     position: absolute;
@@ -956,6 +1212,7 @@ body.game-on {
 }
 
 .game-board .game-card .block-image,
+.game-board .game-card .block-actions,
 .game-board .game-card .block-link-button,
 .game-board .game-card .tweet-embed-container,
 .game-board .game-card .block-date,
@@ -1246,5 +1503,434 @@ body.game-on {
 
     .page-wrapper {
         padding-bottom: 92px;
+    }
+}
+
+/* ===================================
+   "matrix" full-page mode
+   Black background, digital rain, green
+   terminal styling for every salsing.
+   =================================== */
+body.matrix-on {
+    --matrix-green: #00ff66;
+    --matrix-bright: #d8ffe6;
+    --matrix-ink: #8dffb6;
+    background-color: #000;
+    background-image: none;
+    color: var(--matrix-green);
+    font-family: "Courier New", 'Courier', monospace;
+    scrollbar-color: rgba(0, 255, 102, 0.45) #000;
+}
+
+/* Digital rain canvas sits behind the page wrapper (z-index: 1). */
+.matrix-rain {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: #000;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+}
+
+body.matrix-on .matrix-rain {
+    opacity: 1;
+}
+
+/* CRT scanlines + vignette over everything (never blocks clicks). */
+body.matrix-on::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background-image:
+        repeating-linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.22) 0,
+            rgba(0, 0, 0, 0.22) 1px,
+            transparent 1px,
+            transparent 3px
+        ),
+        radial-gradient(115% 85% at 50% 45%, transparent 46%, rgba(0, 0, 0, 0.6) 100%);
+    animation: matrixFlicker 6s steps(30) infinite;
+}
+
+@keyframes matrixFlicker {
+    0%, 100% { opacity: 0.96; }
+    7%       { opacity: 1; }
+    9%       { opacity: 0.9; }
+    48%      { opacity: 1; }
+    50%      { opacity: 0.94; }
+    71%      { opacity: 0.99; }
+}
+
+/* Keep the page content above the rain but below the scanline overlay. */
+body.matrix-on .page-wrapper {
+    background: transparent;
+}
+
+body.matrix-on ::selection {
+    background: rgba(0, 255, 102, 0.35);
+    color: #001b0c;
+}
+
+/* ---- Salsing cards ---- */
+body.matrix-on .news-block {
+    background: rgba(0, 10, 4, 0.78);
+    border: 1px solid rgba(0, 255, 102, 0.55);
+    border-radius: 2px;
+    padding-bottom: 40px;
+    color: var(--matrix-ink);
+    box-shadow:
+        inset 0 0 0 1px rgba(0, 255, 102, 0.08),
+        0 0 18px rgba(0, 255, 102, 0.16);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+body.matrix-on .news-block:hover {
+    border-color: var(--matrix-green);
+    box-shadow:
+        inset 0 0 0 1px rgba(0, 255, 102, 0.18),
+        0 0 30px rgba(0, 255, 102, 0.32);
+    transform: translateY(-3px);
+}
+
+/* Replace the glitter layers with a soft phosphor glow. */
+body.matrix-on .news-block::before {
+    content: none;
+    animation: none;
+    background-image: none;
+}
+
+body.matrix-on .news-block::after {
+    background-image: none;
+    animation: none;
+    opacity: 1;
+    box-shadow: inset 0 0 46px rgba(0, 255, 102, 0.07);
+}
+
+body.matrix-on .block-image {
+    border: 1px solid rgba(0, 255, 102, 0.35);
+    border-radius: 2px;
+    box-shadow: 0 0 14px rgba(0, 255, 102, 0.18);
+    filter: grayscale(1) sepia(1) hue-rotate(60deg) saturate(4.5) brightness(0.95);
+}
+
+body.matrix-on .news-block:hover .block-image {
+    filter: grayscale(1) sepia(1) hue-rotate(60deg) saturate(6) brightness(1.1);
+}
+
+body.matrix-on .block-category {
+    background: rgba(0, 255, 102, 0.12);
+    border: 1px solid rgba(0, 255, 102, 0.6);
+    border-radius: 2px;
+    color: var(--matrix-green);
+    text-shadow: 0 0 8px rgba(0, 255, 102, 0.75);
+    box-shadow: none;
+    font-family: inherit;
+}
+
+body.matrix-on .block-category::before {
+    content: '[';
+    margin-right: 4px;
+    opacity: 0.7;
+}
+
+body.matrix-on .block-category::after {
+    content: ']';
+    margin-left: 4px;
+    opacity: 0.7;
+}
+
+body.matrix-on .block-title {
+    color: var(--matrix-bright);
+    font-family: inherit;
+    text-shadow: 0 0 10px rgba(0, 255, 102, 0.55);
+    letter-spacing: 0.02em;
+}
+
+body.matrix-on .block-title::before {
+    content: '> ';
+    color: var(--matrix-green);
+    opacity: 0.85;
+}
+
+body.matrix-on .block-content {
+    color: var(--matrix-ink);
+    font-family: inherit;
+    text-shadow: none;
+}
+
+body.matrix-on .block-date {
+    color: rgba(0, 255, 102, 0.65);
+    text-shadow: 0 0 6px rgba(0, 255, 102, 0.35);
+}
+
+body.matrix-on .block-link-button {
+    background: rgba(0, 18, 7, 0.9);
+    border: 1px solid rgba(0, 255, 102, 0.6);
+    border-radius: 2px;
+    color: var(--matrix-green);
+    box-shadow: 0 0 12px rgba(0, 255, 102, 0.22);
+    font-family: inherit;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+body.matrix-on .block-link-button:hover {
+    background: rgba(0, 255, 102, 0.18);
+    color: var(--matrix-bright);
+    box-shadow: 0 0 18px rgba(0, 255, 102, 0.45);
+}
+
+body.matrix-on .block-share-button {
+    background: rgba(0, 18, 7, 0.9);
+    border: 1px solid rgba(0, 255, 102, 0.6);
+    border-radius: 2px;
+    color: var(--matrix-green);
+    box-shadow: 0 0 12px rgba(0, 255, 102, 0.22);
+    font-family: inherit;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+body.matrix-on .block-share-button:hover {
+    background: rgba(0, 255, 102, 0.18);
+    color: var(--matrix-bright);
+    box-shadow: 0 0 18px rgba(0, 255, 102, 0.45);
+}
+
+body.matrix-on .block-share-button.is-copied {
+    background: var(--matrix-green);
+    border-color: var(--matrix-green);
+    color: #001b0c;
+    box-shadow: 0 0 20px rgba(0, 255, 102, 0.7);
+}
+
+body.matrix-on .link-icon {
+    filter: sepia(1) hue-rotate(60deg) saturate(6) brightness(1.15);
+}
+
+/* Premium + "intensifies" variants, recoloured. */
+body.matrix-on .news-block.premiumsalsing {
+    border: 1px solid var(--matrix-green);
+    border-image: none;
+    box-shadow:
+        inset 0 0 0 1px rgba(0, 255, 102, 0.25),
+        0 0 26px rgba(0, 255, 102, 0.45);
+}
+
+body.matrix-on .news-block.premiumsalsing:hover {
+    box-shadow:
+        inset 0 0 0 1px rgba(0, 255, 102, 0.35),
+        0 0 34px rgba(0, 255, 102, 0.6);
+    transform: translateY(-5px);
+}
+
+body.matrix-on .news-block.salsing-intensifies .block-category {
+    background: rgba(0, 255, 102, 0.18);
+    animation: categoryVibrate 0.16s linear infinite;
+    text-shadow: 0 0 10px rgba(0, 255, 102, 0.9);
+    box-shadow: 0 0 16px rgba(0, 255, 102, 0.5);
+}
+
+body.matrix-on .graph-icon {
+    filter: drop-shadow(0 0 6px rgba(0, 255, 102, 0.8));
+}
+
+/* ---- Carousel + sticky band ---- */
+body.matrix-on .carousel-container {
+    background: rgba(0, 8, 3, 0.85);
+    box-shadow: 0 2px 14px rgba(0, 255, 102, 0.16);
+}
+
+body.matrix-on .sticky-band.is-stuck {
+    background: rgba(0, 8, 3, 0.92);
+    box-shadow: 0 6px 20px rgba(0, 255, 102, 0.18);
+}
+
+body.matrix-on .carousel-item {
+    background-image: none;
+    background-clip: border-box;
+    -webkit-background-clip: border-box;
+    -webkit-text-fill-color: var(--matrix-green);
+    color: var(--matrix-green);
+    font-family: inherit;
+    letter-spacing: 0.12em;
+    text-shadow:
+        0 0 8px rgba(0, 255, 102, 0.75),
+        0 0 22px rgba(0, 255, 102, 0.35);
+    animation: none;
+}
+
+body.matrix-on .sticky-logo {
+    filter: grayscale(1) sepia(1) hue-rotate(60deg) saturate(5) brightness(1.25);
+}
+
+body.matrix-on .sticky-band.is-stuck .sticky-logo {
+    opacity: 1;
+}
+
+/* ---- Pagination ---- */
+body.matrix-on .pagination-button {
+    background: rgba(0, 18, 7, 0.85);
+    border-color: rgba(0, 255, 102, 0.45);
+    border-radius: 2px;
+    color: var(--matrix-green);
+    box-shadow: 0 0 10px rgba(0, 255, 102, 0.12);
+    font-family: inherit;
+}
+
+body.matrix-on .pagination-button:hover:not(:disabled) {
+    background: rgba(0, 255, 102, 0.2);
+    color: var(--matrix-bright);
+    box-shadow: 0 0 16px rgba(0, 255, 102, 0.4);
+}
+
+body.matrix-on .pagination-button.active {
+    background: var(--matrix-green);
+    border-color: var(--matrix-green);
+    color: #001b0c;
+    box-shadow: 0 0 18px rgba(0, 255, 102, 0.6);
+}
+
+body.matrix-on .pagination-button:disabled {
+    opacity: 0.25;
+}
+
+body.matrix-on .pagination-ellipsis {
+    color: rgba(0, 255, 102, 0.6);
+}
+
+/* ---- Footer ---- */
+body.matrix-on .footer {
+    background: rgba(0, 8, 3, 0.85);
+    border-top: 1px solid rgba(0, 255, 102, 0.35);
+    color: var(--matrix-green);
+    text-shadow: 0 0 8px rgba(0, 255, 102, 0.45);
+}
+
+body.matrix-on .footer-link {
+    color: var(--matrix-bright);
+    text-decoration-color: rgba(0, 255, 102, 0.6);
+}
+
+body.matrix-on .footer-link:hover {
+    color: #fff;
+    text-decoration-color: var(--matrix-green);
+}
+
+/* ---- Mobile egg shortcuts ---- */
+body.matrix-on .mobile-eggs {
+    background: rgba(0, 12, 5, 0.86);
+    border-color: rgba(0, 255, 102, 0.4);
+    box-shadow: 0 8px 24px rgba(0, 255, 102, 0.2);
+}
+
+body.matrix-on .egg-btn {
+    color: var(--matrix-green);
+}
+
+body.matrix-on .egg-btn:hover,
+body.matrix-on .egg-btn:active {
+    background: rgba(0, 255, 102, 0.16);
+}
+
+body.matrix-on .egg-btn:focus-visible {
+    outline-color: var(--matrix-green);
+}
+
+/* ---- Scrollbar ---- */
+body.matrix-on::-webkit-scrollbar-track {
+    background: #000;
+}
+
+body.matrix-on::-webkit-scrollbar-thumb {
+    background: rgba(0, 255, 102, 0.45);
+}
+
+body.matrix-on::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 255, 102, 0.7);
+}
+
+/* Small always-visible escape hatch while matrix mode is on */
+.matrix-exit {
+    position: fixed;
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    z-index: 400;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    border: 1px solid rgba(0, 255, 102, 0.6);
+    border-radius: 2px;
+    background: rgba(0, 18, 7, 0.9);
+    color: var(--matrix-green);
+    font-family: inherit;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 0 14px rgba(0, 255, 102, 0.25);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    animation: matrixExitIn 0.3s ease both;
+}
+
+.matrix-exit:hover {
+    background: rgba(0, 255, 102, 0.2);
+    color: var(--matrix-bright);
+    box-shadow: 0 0 20px rgba(0, 255, 102, 0.55);
+}
+
+.matrix-exit:focus-visible {
+    outline: 2px solid var(--matrix-green);
+    outline-offset: 2px;
+}
+
+@keyframes matrixExitIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* Sit above the mobile egg dock instead of on top of it */
+@media (max-width: 768px) {
+    .matrix-exit {
+        bottom: calc(74px + env(safe-area-inset-bottom));
+    }
+}
+
+/* ---- Reduced motion: still green, just calm ---- */
+@media (prefers-reduced-motion: reduce) {
+    body.matrix-on::after {
+        animation: none;
+    }
+
+    body.matrix-on .news-block.salsing-intensifies .block-category {
+        animation: none;
+    }
+
+    .matrix-exit {
+        animation: none;
+    }
+}
+
+/* Reduced motion: highlight the linked salsing without pulsing */
+@media (prefers-reduced-motion: reduce) {
+    .news-block.salsing-highlight {
+        animation: none;
+        outline: 3px solid #ff1493;
+        outline-offset: 3px;
+    }
+
+    body.matrix-on .news-block.salsing-highlight {
+        outline-color: var(--matrix-green);
     }
 }

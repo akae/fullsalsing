@@ -79,13 +79,16 @@ Reference this section only when modifying the site's look, structure, or behavi
 ```
 fullsalsing/
 ├── index.html          # Only page
+├── share.html          # Single-salsing share page shell
 ├── styles.css          # All styling
-├── script.js           # News loader and carousel
+├── script.js           # News loader, carousel, share buttons
+├── share.js            # Builds share.html?id=<n> from news-data.json
 ├── news-data.json      # All content
 ├── fullsalsing.png     # Header banner
+├── og-image.png        # 1200×630 card used by link previews
 ├── sriracha.webp       # Link button icon
 ├── background.png      # Tiled background pattern
-└── prompts.md          # This file
+└── scripts/            # Autosalsing + feed generator
 ```
 
 ### Design system
@@ -115,11 +118,18 @@ fullsalsing/
 - Timing in `styles.css` → `.carousel-item { animation: carouselFade 4s ... }`
 
 ### "matrix" easter egg
-- Typing `matrix` anywhere on the page replaces the header sticker with the animated ASCII logo; typing it again restores the sticker
-- `matrix.js` handles the key sequence, mounts the art, fits it to the header, and remembers the mode in `sessionStorage`
+- Typing `matrix` anywhere on the page turns the **whole page** into the Matrix: black background, a full-screen canvas of falling green katakana behind the content, green terminal styling for every salsing, and the animated ASCII logo in the header; typing it again unplugs everything
+- `matrix.js` handles the key sequence, the digital rain canvas (`requestAnimationFrame`, throttled to ~18fps, paused when the tab is hidden, one static frame under `prefers-reduced-motion`), mounts the ASCII art, and remembers the mode in `sessionStorage`
 - The artwork is `ascii/fullsalsing-ascii.gif`, only fetched on first trigger
-- `matrix.js` handles the sequence, loading, and `sessionStorage` persistence
-- Styles live in `styles.css` under the `matrix` section
+- Styles live in `styles.css`: the header/GIF rules under the `matrix` section near the top, the full-page theme in the `"matrix" full-page mode` block at the end of the file
+
+### Share links (copy button + share page)
+- Each card gets a `.block-actions` row bottom-right with the external **Link...** button and a **Copy** button
+- Copy writes `share.html?id=<id>` (built from `location.href`, so LAN links work too) and flashes "Copied!" for 1.6s; `copyToClipboard()` falls back to a hidden textarea when the Clipboard API is unavailable
+- `share.html` is a single static shell; `share.js` reads `?id=` (or `#<id>`), fetches `news-data.json`, renders that salsing as `.share-block` and sets the document title. Unknown ids render `.share-missing`. No per-salsing files exist, so a content-only commit (news-data.json + feed.xml) never requires regenerating pages
+- `?salsing=<id>` on the main page finds the salsing across all pages via `revealSalsing()`, switches page if needed, scrolls to it and pulses `.salsing-highlight`
+- Preview bots don't run JS, so pasted links show the site-level OG card (`og-image.png`) rather than the salsing text
+- Card markup: `.block-actions` is hidden inside `.game-board .game-card` like the other chrome
 
 ### "game" easter egg
 - Typing `game` anywhere launches **Salsing Breaker**, an inverted Arkanoid game: the pepper paddle is at the top, the ball travels down through the newest salsings, and the bottom wall sends it back up
