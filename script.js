@@ -296,8 +296,15 @@ function createNewsBlock(news, index = 0) {
     if (news.id != null && news.id !== '') block.dataset.id = String(news.id);
     const categoryClass = news.category.toLowerCase().replace(/\s+/g, '-');
     block.className = `news-block ${news.size} ${categoryClass}`;
-    const imageClass = news.image_thumb ? 'block-image block-image--thumb' : 'block-image';
-    const imageHTML = news.image ? `<img src="${news.image}" alt="${news.title}" class="${imageClass}" loading="lazy">` : '';
+    const imageWidth = Number(news.image_width);
+    const hasImageWidth = Number.isFinite(imageWidth) && imageWidth > 0 && imageWidth <= 100;
+    const imageClass = news.image_thumb
+        ? 'block-image block-image--thumb'
+        : hasImageWidth
+            ? 'block-image block-image--float'
+            : 'block-image';
+    const imageStyle = hasImageWidth && !news.image_thumb ? ` style="--image-width:${imageWidth}%"` : '';
+    const imageHTML = news.image ? `<img src="${news.image}" alt="${news.title}" class="${imageClass}"${imageStyle} loading="lazy">` : '';
     
     const dateHTML = news.date ? `<span class="block-date">${formatDate(news.date)}</span>` : '';
 

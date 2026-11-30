@@ -676,6 +676,16 @@ body.game-on {
     margin: 0 12px 6px 0;
 }
 
+/* Custom-size image floated left, set per salsing with image_width */
+.block-image--float {
+    float: left;
+    width: var(--image-width, 25%);
+    min-width: 96px;
+    max-width: 320px;
+    height: auto;
+    margin: 0 16px 8px 0;
+}
+
 .block-title {
     font-size: 1.3rem;
     font-weight: 900;

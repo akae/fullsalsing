@@ -46,6 +46,7 @@ After adding salsings, commit with a short message listing the topics, e.g.:
 | `embed_html` | Custom embed HTML block |
 | `image` | Image URL for visual content |
 | `image_thumb` | Set `true` to render the image as a small square floated left (default renders full width) |
+| `image_width` | Number 1–100 to float the image at that percentage of the card width, with text wrapping around it (e.g. `25`) |
 
 ### Title format
 - Start with an emoji: 🚨 🔥 ⚡ 💥 🌶️ 💉 🤡 🇨🇳 ⚖️ 💊

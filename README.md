@@ -56,6 +56,8 @@ fullsalsing/
 | `link` | ☐ | Source URL — renders as a 🌶️ sriracha button |
 | `embed_html` | ☐ | Custom embed HTML block |
 | `image` | ☐ | Image URL for visual content |
+| `image_thumb` | ☐ | `true` renders the image as a small 96px thumbnail floated left |
+| `image_width` | ☐ | Float the image at this percentage of the card width (e.g. `25`), text wraps around it |
 
 ### Title format
 

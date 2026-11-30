@@ -59,9 +59,16 @@
 
         const categoryClass = (item.category || '').toLowerCase().replace(/\s+/g, '-');
         const size = item.size || 'medium';
-        const imageClass = item.image_thumb ? 'block-image block-image--thumb' : 'block-image';
+        const imageWidth = Number(item.image_width);
+        const hasImageWidth = Number.isFinite(imageWidth) && imageWidth > 0 && imageWidth <= 100;
+        const imageClass = item.image_thumb
+            ? 'block-image block-image--thumb'
+            : hasImageWidth
+                ? 'block-image block-image--float'
+                : 'block-image';
+        const imageStyle = hasImageWidth && !item.image_thumb ? ` style="--image-width:${imageWidth}%"` : '';
         const imageHTML = item.image
-            ? `<img src="${item.image}" alt="${item.title}" class="${imageClass}">`
+            ? `<img src="${item.image}" alt="${item.title}" class="${imageClass}"${imageStyle}>`
             : '';
         const dateHTML = item.date ? `<span class="block-date">${formatDate(item.date)}</span>` : '';
 
