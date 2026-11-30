@@ -186,7 +186,7 @@
         exitButton.className = 'matrix-exit';
         exitButton.setAttribute('aria-label', 'Exit Matrix mode');
         exitButton.title = 'Exit Matrix mode (or type "matrix" again)';
-        exitButton.innerHTML = '<span aria-hidden="true">✕</span> Exit matrix';
+        exitButton.innerHTML = '<span class="matrix-exit-pill" aria-hidden="true"></span> Exit matrix';
         exitButton.addEventListener('click', deactivate);
         document.body.appendChild(exitButton);
         return exitButton;

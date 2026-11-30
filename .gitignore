@@ -7,3 +7,6 @@ __pycache__/
 venv/
 .venv/
 node_modules/
+
+# Generated per-salsing share pages (built by the Pages workflow)
+/s/

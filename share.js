@@ -8,6 +8,10 @@
     if (!root) return;
 
     function sharedId() {
+        // Generated /s/<id>/ pages set this before loading the script.
+        if (window.SALSING_ID != null && window.SALSING_ID !== '') {
+            return String(window.SALSING_ID);
+        }
         const params = new URLSearchParams(window.location.search);
         const fromQuery = params.get('id') || params.get('salsing');
         if (fromQuery) return fromQuery.trim();

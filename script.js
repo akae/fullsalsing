@@ -350,7 +350,7 @@ function createNewsBlock(news, index = 0) {
 // Absolute URL of the share page for a salsing. Built from the current origin
 // so the link is right on the live site and when testing on the LAN.
 function salsingShareUrl(id) {
-    return new URL(`share.html?id=${encodeURIComponent(id)}`, window.location.href).href;
+    return new URL(`s/${encodeURIComponent(id)}/`, window.location.href).href;
 }
 
 function createShareButton(id) {

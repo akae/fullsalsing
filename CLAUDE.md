@@ -79,16 +79,17 @@ Reference this section only when modifying the site's look, structure, or behavi
 ```
 fullsalsing/
 ├── index.html          # Only page
-├── share.html          # Single-salsing share page shell
+├── share.html          # Share page template / legacy ?id= page
 ├── styles.css          # All styling
 ├── script.js           # News loader, carousel, share buttons
-├── share.js            # Builds share.html?id=<n> from news-data.json
+├── share.js            # Renders a salsing from news-data.json
 ├── news-data.json      # All content
 ├── fullsalsing.png     # Header banner
 ├── og-image.png        # 1200×630 card used by link previews
 ├── sriracha.webp       # Link button icon
 ├── background.png      # Tiled background pattern
-└── scripts/            # Autosalsing + feed generator
+├── s/                  # Generated /s/<id>/ share pages (not committed)
+└── scripts/            # Autosalsing, feed, and share-page generators
 ```
 
 ### Design system
@@ -125,10 +126,11 @@ fullsalsing/
 
 ### Share links (copy button + share page)
 - Each card gets a `.block-actions` row bottom-right with the external **Link...** button and a **Copy** button
-- Copy writes `share.html?id=<id>` (built from `location.href`, so LAN links work too) and flashes "Copied!" for 1.6s; `copyToClipboard()` falls back to a hidden textarea when the Clipboard API is unavailable
-- `share.html` is a single static shell; `share.js` reads `?id=` (or `#<id>`), fetches `news-data.json`, renders that salsing as `.share-block` and sets the document title. Unknown ids render `.share-missing`. No per-salsing files exist, so a content-only commit (news-data.json + feed.xml) never requires regenerating pages
+- Copy writes `s/<id>/` (built from `location.href`, so LAN links work too) and flashes "Copied!" for 1.6s; `copyToClipboard()` falls back to a hidden textarea when the Clipboard API is unavailable
+- `scripts/generate_share_pages.py` runs in the Pages workflow and writes `s/<id>/index.html` for every salsing. It uses `share.html` as the template and bakes the salsing title + opening text into the description/OG/Twitter tags, so preview bots (Telegram, Slack…) show the real story. `s/` is gitignored and never committed
+- `share.html` is still a single static shell for legacy `?id=` links; `share.js` reads `window.SALSING_ID`, `?id=` or `#<id>`, fetches `news-data.json`, renders that salsing as `.share-block` and sets the document title. Unknown ids render `.share-missing`
+- Generated pages add `<base href="../../">` so `share.js`, `news-data.json`, the CSS and images resolve from the site root
 - `?salsing=<id>` on the main page finds the salsing across all pages via `revealSalsing()`, switches page if needed, scrolls to it and pulses `.salsing-highlight`
-- Preview bots don't run JS, so pasted links show the site-level OG card (`og-image.png`) rather than the salsing text
 - Card markup: `.block-actions` is hidden inside `.game-board .game-card` like the other chrome
 
 ### "game" easter egg

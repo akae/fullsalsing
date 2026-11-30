@@ -13,16 +13,17 @@
 ```
 fullsalsing/
 ├── index.html          # Main page
-├── share.html          # Single-salsing share page (rendered from the JSON)
+├── share.html          # Single-salsing share page template / legacy ?id= page
 ├── styles.css          # All styling
 ├── script.js           # News loader, carousel, share buttons
-├── share.js            # Renders share.html?id=<n> from news-data.json
+├── share.js            # Renders a salsing from news-data.json
 ├── news-data.json      # All news content
 ├── fullsalsing.png     # Banner image
 ├── og-image.png        # 1200×630 card used by link previews
 ├── sriracha.webp       # Link button icon
 ├── background.png      # Tiled background pattern
-├── scripts/            # Autosalsing + RSS feed generator
+├── s/                  # Generated /s/<id>/ share pages (not committed)
+├── scripts/            # Autosalsing, RSS feed, and share-page generators
 ├── QUICKSTART.html     # Quick reference for content authors
 ├── CLAUDE.md           # Agent instructions (salsing format, autosalsing)
 └── README.md           # This file
@@ -74,17 +75,16 @@ Gossip magazine energy. Use phrases like "Sources say...", "Insiders report...",
 ## Shareable links
 
 Every salsing card has a **Copy** button next to its **Link...** button. It copies a URL of the form
-`https://fullsalsing.com/share.html?id=<id>`.
+`https://fullsalsing.com/s/<id>/`.
 
-`share.html` is a single static shell — it fetches `news-data.json`, finds the item by `id` and builds
-that salsing's page in the browser (`share.js`). There are no per-salsing files and nothing to
-regenerate: publishing a salsing only ever changes `news-data.json` (plus `feed.xml`). A missing or
-unknown id renders a friendly 404 instead.
+Those pages are generated at deploy time by `scripts/generate_share_pages.py` from `share.html` and
+`news-data.json`. Each one has the salsing's own title and opening text in its description, OG and
+Twitter tags, so Telegram, Slack and friends show the actual story in the link preview. The generated
+`s/` directory is not committed; the Pages workflow rebuilds it on every deploy. To preview locally,
+run `python3 scripts/generate_share_pages.py` first.
 
-Typing/opening `/?salsing=<id>` on the main page scrolls to that card, switching pages if needed.
-
-> Note: link-preview bots (Telegram, Slack…) don't run JavaScript, so a pasted link shows the generic
-> FULL Salsing card (`og-image.png`), not that salsing's own title.
+`share.html?id=<id>` remains as a legacy fallback for older links. Typing/opening `/?salsing=<id>` on
+the main page scrolls to that card, switching pages if needed.
 
 ## Autosalsing
 
