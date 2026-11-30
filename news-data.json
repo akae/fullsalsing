@@ -1,6 +1,38 @@
 {
   "news": [
     {
+      "title": "💥 LOSER ALERT: Rocket, India's Replit Rival, Flames Out",
+      "content": "Sources say Rocket, the Indian challenger to Lovable and Replit, is pulling the plug after failing to escape the vibe-coding gravity well. Insiders report the only thing it launched was a shutdown notice. Even rockets come back down.",
+      "category": "Software",
+      "size": "small",
+      "link": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/",
+      "id": 136
+    },
+    {
+      "title": "🇨🇳 BREAKING: $974M in Nvidia Chips Smuggled Into China",
+      "content": "Four federal cases now trace nearly a billion dollars of Nvidia chips and servers quietly flowing into China despite export bans. Insiders say the smuggling route ran smoother than most enterprise supply chains. Export controls: more of a suggestion, apparently.",
+      "category": "Tech",
+      "size": "small",
+      "link": "https://ailately.com/articles/chip-smuggling-route-to-china",
+      "id": 135
+    },
+    {
+      "title": "🌶️ SHOCKING: Anthropic Cracks Cryptanalysis, Panic Ensues",
+      "content": "Rumor has it Anthropic just dropped a \"major breakthrough in theoretical cryptanalysis,\" and the comment section can't decide if it's Nobel-worthy or a hype tweet. Nobody asked, but your post-quantum migration suddenly feels very urgent. Encrypt everything, trust nothing.",
+      "category": "AI",
+      "size": "small",
+      "link": "https://twitter.com/AndrewCurran_/status/2127127873802911864",
+      "id": 134
+    },
+    {
+      "title": "🤡 LOSER ALERT: Google's \"Antigravity\" Burns 4x Your Quota",
+      "content": "Sources say Google's shiny Antigravity ACP with a \"custom-agent\" quietly eats 4x the quota per token, and a GitHub issue is lighting up with 300+ furious comments. Insiders report the only thing defying gravity here is your bill. Ship fast, pay faster.",
+      "category": "AI",
+      "size": "small",
+      "link": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+      "id": 133
+    },
+    {
       "title": "🤡 LOSER ALERT: Google Bans Account Over Its OWN Gemini",
       "content": "Insiders report a user got their entire Google account nuked just for using Gemini — the AI Google itself shoved into everything. 481 upvotes later and the internet is asking how you lose a fight against the vibes the company sells you. Nothing says 'trust the cloud' like getting exiled by it.",
       "category": "AI",
