@@ -1,6 +1,22 @@
 {
   "news": [
     {
+      "title": "🌶️ SHOCKING: Nvidia Yeets Datacenters Into Actual Space",
+      "content": "Rumor has it Jensen looked at Earth, decided it was too crowded, and partnered with SpaceX to launch datacenters into orbit. 1,132 HN commenters are losing their minds over cooling GPUs in a vacuum and who exactly reboots the server at 400km. Nobody asked, but your next ChatGPT prompt may literally come from the stars.",
+      "category": "AI",
+      "size": "small",
+      "link": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880",
+      "id": 140
+    },
+    {
+      "title": "🚨 BREAKING: NSA Says Drop Everything, Quantum Is Coming",
+      "content": "Insiders report the NSA just told the entire nation to rip out its crypto and go post-quantum 'immediately' — because somewhere a quantum computer is allegedly learning to read your DMs. Filippo Valsorda and half of HN are already arguing about what 'immediately' even means. Nothing says cozy holidays like a 925-comment panic about harvest-now-decrypt-later.",
+      "category": "Tech",
+      "size": "small",
+      "link": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+      "id": 139
+    },
+    {
       "title": "🌯 BREAKING: Homemade Kebab Hacks The System, Self-Sufficiency Within Reach",
       "content": "Sources confirm a local developer just hacked the ultimate proprietary system: dinner. One homemade kebab later, self-sufficiency is closer and living off the grid is no longer a utopia. No cloud, no subscription, no API keys — just meat, bread, and a dream; insiders say the next sprint is garlic sauce.",
       "category": "Programming",
