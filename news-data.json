@@ -1,6 +1,38 @@
 {
   "news": [
     {
+      "title": "💉 BREAKING: Linux Priv-Esc Haunts Every Kernel Since v4.20",
+      "content": "Rumor has it a fresh root exploit works on every Linux kernel from v4.20 onward, meaning your server has been vulnerable since roughly the dawn of time. Sysadmins are patching through gritted teeth and 220 HN comments of despair. Happy holidays, root is now optional.",
+      "category": "Software",
+      "size": "small",
+      "link": "https://seclists.org/oss-sec/2026/q4/1214",
+      "id": 144
+    },
+    {
+      "title": "🤡 LOSER ALERT: OpenAI & Anthropic Bent Safety to Win",
+      "content": "Former researchers allege the two AI darlings quietly loosened safety standards to stay competitive, because nothing says 'aligned' like a race to the bottom. Insiders say the ethics team found out the hard way. Shocking absolutely no one.",
+      "category": "AI",
+      "size": "small",
+      "link": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/",
+      "id": 143
+    },
+    {
+      "title": "🌶️ SHOCKING: Canada's Bill C-22 Sends Companies Fleeing",
+      "content": "Insiders report Canada just passed a privacy-destroying bill so spicy that VPNs are packing their bags, Windscribe first out the door. Nobody asked, but 'move fast and break privacy' is apparently a government motto now. The Great White North just went greyer.",
+      "category": "Tech",
+      "size": "small",
+      "link": "https://news.ycombinator.com/item?id=50927980",
+      "id": 142
+    },
+    {
+      "title": "🚨 BREAKING: Anna's Archive Hits the End of the Road",
+      "content": "Sources say the internet's favorite shadow library is finally going dark, and 3,558 HN upvoters are lighting candles. Rumor has it publishers popped champagne while researchers quietly cloned every mirror. Pour one out for the pirate bay of books.",
+      "category": "Tech",
+      "size": "small",
+      "link": "https://annas-archive.gl/",
+      "id": 141
+    },
+    {
       "title": "🌶️ SHOCKING: Nvidia Yeets Datacenters Into Actual Space",
       "content": "Rumor has it Jensen looked at Earth, decided it was too crowded, and partnered with SpaceX to launch datacenters into orbit. 1,132 HN commenters are losing their minds over cooling GPUs in a vacuum and who exactly reboots the server at 400km. Nobody asked, but your next ChatGPT prompt may literally come from the stars.",
       "category": "AI",
