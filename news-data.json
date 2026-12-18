@@ -1,6 +1,22 @@
 {
   "news": [
     {
+      "title": "🌶️ SHOCKING: Mistral 5 Nano and Flash Come for China's Crown",
+      "content": "Mistral dropped two tiny open models aimed squarely at China's open-weight dominance, and the benchmarks are spicy. Rumor has it the whole European AI scene just exhaled at once. Nano, Flash, and a lot of national pride.",
+      "category": "AI",
+      "size": "small",
+      "link": "https://mistral.ai/news/mistral-5/",
+      "id": 146
+    },
+    {
+      "title": "💊 CONFIRMED: Lutnick Wants Your Smuggled GPU Bricked Remotely",
+      "content": "Commerce boss Howard Lutnick says he'll force chipmakers to remotely 'brick' any GPU that sneaks into China. Insiders say Nvidia's lawyers started sweating before the sentence finished. Your $40K accelerator, now with a kill switch.",
+      "category": "Tech",
+      "size": "small",
+      "link": "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/",
+      "id": 145
+    },
+    {
       "title": "💉 BREAKING: Linux Priv-Esc Haunts Every Kernel Since v4.20",
       "content": "Rumor has it a fresh root exploit works on every Linux kernel from v4.20 onward, meaning your server has been vulnerable since roughly the dawn of time. Sysadmins are patching through gritted teeth and 220 HN comments of despair. Happy holidays, root is now optional.",
       "category": "Software",
