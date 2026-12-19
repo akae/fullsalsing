@@ -1,6 +1,22 @@
 {
   "news": [
     {
+      "title": "🤡 LOSER ALERT: Anthropic's 'Verified' Rattle Parser Has 3 Bugs",
+      "content": "Rumor has it Anthropic's shiny new Rattle language shipped with a 'formally verified' parser that turned out to have three bugs anyway. One blogger found all of them and HN upvoted the receipts to 477. Turns out 'verified' is doing a lot of heavy lifting.",
+      "category": "Programming",
+      "size": "small",
+      "link": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
+      "id": 148
+    },
+    {
+      "title": "🚨 BREAKING: Own Your Phone Manifesto Tops HN With 1974 Votes",
+      "content": "Insiders report the 'Own Your Phone' crusade stormed Hacker News with nearly 2,000 upvotes and 545 comments of pure right-to-repair rage. Sources say the movement wants you to actually control the $1,200 brick in your pocket. Revolutionary concept: owning the thing you bought.",
+      "category": "Tech",
+      "size": "small",
+      "link": "https://www.ownyourphone.org/",
+      "id": 147
+    },
+    {
       "title": "🌶️ SHOCKING: Mistral 5 Nano and Flash Come for China's Crown",
       "content": "Mistral dropped two tiny open models aimed squarely at China's open-weight dominance, and the benchmarks are spicy. Rumor has it the whole European AI scene just exhaled at once. Nano, Flash, and a lot of national pride.",
       "category": "AI",
