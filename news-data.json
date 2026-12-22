@@ -1,6 +1,22 @@
 {
   "news": [
     {
+      "title": "🔥 BREAKING: Opus 5.6 and Sonnet 5.6 Land, Chaos Follows",
+      "content": "Anthropic shipped Opus 5.6 and Sonnet 5.6 to 1302 comments of pure drama, with users already fuming that the new guardrails block number theory, family trees, and basically anything fun. Sources say the benchmarks are up but the patience is gone. Ship it, then nerf it.",
+      "category": "AI",
+      "size": "small",
+      "link": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "id": 154
+    },
+    {
+      "title": "🤡 LOSER ALERT: Claude Won't Give You That Tokenizer",
+      "content": "Rumor has it a benign tokenizer request got slapped with a refusal, and HN lost its collective mind with 2281 upvotes. Insiders say the model treats basic NLP plumbing like a bioweapon schematic. The safety team is now the punchline.",
+      "category": "AI",
+      "size": "small",
+      "link": "https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1",
+      "id": 153
+    },
+    {
       "title": "💥 SHOCKING: Everyone's Gemini Chat Titles Were Live-Streamed",
       "content": "A researcher claims he pulled a live feed of everyone's Gemini chat titles, and 804 upvoters couldn't look away. Insiders report the titles alone are enough to make you cringe for strangers. Privacy by design, allegedly.",
       "category": "AI",
