@@ -1,6 +1,22 @@
 {
   "news": [
     {
+      "title": "💉 SHOCKING: Cloudflare Quietly Deletes 'We Don't Train On You'",
+      "content": "Cloudflare's Responsible AI page mysteriously stopped promising they don't train LLMs on your data, and the internet noticed instantly. Insiders report the edit was about as subtle as deleting a tweet after you've been quoted. Trust us, they said. We removed the part where we said that.",
+      "category": "AI",
+      "size": "small",
+      "link": "https://news.ycombinator.com/item?id=51016411",
+      "id": 156
+    },
+    {
+      "title": "🌶️ EXCLUSIVE: Mistral Hands Scientists 'Frontier AI' Keys",
+      "content": "Mistral just dropped Discovery, promising frontier AI 'in the hands of scientists' — and the HN mob rocketed it to 1,513 points before lunch. Sources say the real experiment is whether Europe can out-ship OpenAI. Lab coats optional, benchmarks mandatory.",
+      "category": "AI",
+      "size": "small",
+      "link": "https://mistral.ai/news/mistral-discovery/",
+      "id": 155
+    },
+    {
       "title": "🔥 BREAKING: Opus 5.6 and Sonnet 5.6 Land, Chaos Follows",
       "content": "Anthropic shipped Opus 5.6 and Sonnet 5.6 to 1302 comments of pure drama, with users already fuming that the new guardrails block number theory, family trees, and basically anything fun. Sources say the benchmarks are up but the patience is gone. Ship it, then nerf it.",
       "category": "AI",
