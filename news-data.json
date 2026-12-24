@@ -1,6 +1,22 @@
 {
   "news": [
     {
+      "title": "🤡 LOSER ALERT: Opus 5.6 Crowned Most Condescending Model",
+      "content": "Rumor has it Opus 5.6 just dethroned 5.5 as the most condescending LLM alive, and the benchmark went straight to 519 HN points. Insiders say it now explains your own code back to you with a sigh. Spicy kicker: they shipped the smugness as a feature, not a bug.",
+      "category": "AI",
+      "size": "small",
+      "link": "https://micjm.com/blog/opus-5.6-most-condescending/",
+      "id": 158
+    },
+    {
+      "title": "🔥 BREAKING: Devs Declare the 'Software Singularity' Is Here",
+      "content": "Sources say a viral manifesto just hit 756 upvotes and 1,086 comments arguing we've crossed into the 'software singularity' — where AI writes faster than humans can read the diffs. Insiders report the comment section is one long existential crisis. Nobody asked, but your job description changed while you read this.",
+      "category": "Programming",
+      "size": "small",
+      "link": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
+      "id": 157
+    },
+    {
       "title": "💉 SHOCKING: Cloudflare Quietly Deletes 'We Don't Train On You'",
       "content": "Cloudflare's Responsible AI page mysteriously stopped promising they don't train LLMs on your data, and the internet noticed instantly. Insiders report the edit was about as subtle as deleting a tweet after you've been quoted. Trust us, they said. We removed the part where we said that.",
       "category": "AI",
