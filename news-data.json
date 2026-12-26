@@ -1,6 +1,22 @@
 {
   "news": [
     {
+      "title": "💉 SHOCKING: NixOS Laptop Backdoored as Fake Update",
+      "content": "Insiders report a user found a backdoor on their NixOS machine disguised as an innocent 'nix update service,' and 476 comments of collective paranoia followed. Rumor has it reproducible builds don't help if you install the poison yourself. Trust no .nix.",
+      "category": "Software",
+      "size": "small",
+      "link": "https://discourse.nixos.org/t/found-a-backdoor-on-my-nixos-laptop-disguised-as-a-nix-update-service/80793",
+      "id": 161
+    },
+    {
+      "title": "🚨 BREAKING: Open-Source AI Backers March on Washington",
+      "content": "Sources say the open-weights crowd has stopped posting manifestos and started hiring lobbyists, organizing for a full-blown D.C. brawl over AI regulation. 1,946 HN upvotes agree the real fight isn't on GitHub anymore. Bring your weights and a suit.",
+      "category": "AI",
+      "size": "small",
+      "link": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
+      "id": 160
+    },
+    {
       "title": "🌶️ BREAKING: Dutch Court Bans Meta's 'Pervert Glasses'",
       "content": "A Dutch court just ordered Meta to halt smart glasses sales in the Netherlands, with TechCrunch gleefully quoting the 'pervert glasses' privacy label. Rumor has it 1,093 HN commenters showed up to argue about whether recording strangers is, in fact, creepy. Zuck's face computer meets the law.",
       "category": "Tech",
